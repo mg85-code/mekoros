@@ -1,1 +1,1 @@
-javascript:(function(){if(window.__mekorosLoaded)return;window.__mekorosLoaded=true;var s=document.createElement('script');s.src='https://mekoros.web.app/mekoros.js';s.charset='utf-8';document.body.appendChild(s);})();
+javascript:(function(){if(window.__mekorosLoaded)return;var s=document.createElement('script');s.src='https://mekoros.web.app/mekoros.js';s.charset='utf-8';document.body.appendChild(s);})();
