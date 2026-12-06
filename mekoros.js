@@ -241,6 +241,9 @@
   function linkify(root, regex, build) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
+        // Global regexes keep lastIndex between calls; reset before test()
+        // or every other matching text node gets skipped.
+        regex.lastIndex = 0;
         if (!node.nodeValue || !regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
         if (node.parentElement && node.parentElement.closest('a')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
