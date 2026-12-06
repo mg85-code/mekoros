@@ -22,6 +22,7 @@
 
 <h1>מקורות</h1>
 <p class="sub">One tap makes the footnote sources on dach.dev clickable.<br>
+For computers &mdash; Chrome, Edge, Firefox, Safari. Not for phones or tablets.<br>
 Free. Nothing to install. No text is copied anywhere.</p>
 
 <a class="bm" href="javascript:(function(){if(window.__mekorosLoaded)return;window.__mekorosLoaded=true;var s=document.createElement('script');s.src='https://mekoros.web.app/mekoros.js';s.charset='utf-8';document.body.appendChild(s);})();" onclick="return false;" title="Drag me to your bookmarks bar">מקורות</a>
@@ -34,32 +35,14 @@ Free. Nothing to install. No text is copied anywhere.</p>
   <li>Open any sicha on dach.dev and tap the bookmark once.</li>
 </ol>
 
-<h2>Phone &mdash; iPhone (Safari), Android (Chrome, Samsung Internet)</h2>
-<ol>
-  <li>Tap <button class="copy" id="copybtn">Copy the code</button> <span id="copied" class="hint"></span></li>
-  <li>Bookmark any page, then edit that bookmark: name it <b>מקורות</b> and paste the code as the address.</li>
-  <li>Open any sicha on dach.dev, open your bookmarks, and tap <b>מקורות</b>.</li>
-</ol>
-<p class="hint">Pasting the code into the address bar won't work &mdash; browsers remove it there. Run it from the bookmarks list.</p>
-
 <div class="note">
-  On a phone, sources open in a new tab instead of a popup (Sefaria's own small-screen behavior).
+  Sources open in a small popup right on the page.
   After a full page reload, tap the bookmark again.
 </div>
 
-<script>
-var CODE = "javascript:(function(){if(window.__mekorosLoaded)return;window.__mekorosLoaded=true;var s=document.createElement('script');s.src='https://mekoros.web.app/mekoros.js';s.charset='utf-8';document.body.appendChild(s);})();";
-document.getElementById('copybtn').addEventListener('click', function () {
-  var done = function () { document.getElementById('copied').textContent = 'copied'; };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(CODE).then(done);
-  } else {
-    var ta = document.createElement('textarea');
-    ta.value = CODE; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta); done();
-  }
-});
-</script>
 
+
+<script src="/integrations.js"></script>
+<script src="/feedback.js"></script>
 </body>
 </html>
